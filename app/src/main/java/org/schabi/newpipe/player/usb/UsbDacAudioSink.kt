@@ -63,6 +63,7 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
     private var wireSubslotBytes = 0
     private var wireFrameBytes = 0
     private var fastCopy = false
+    private var strictAtStreamOpen = false
     private var stage: ByteBuffer = ByteBuffer.allocateDirect(0)
     private var failures = 0
 
@@ -174,6 +175,7 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
     }
 
     override fun handleBuffer(buffer: ByteBuffer, presentationTimeUs: Long, encodedAccessUnitCount: Int): Boolean {
+        checkStrictMode()
         if (!accepted) {
             if (!applyPendingFormat()) {
                 return false
@@ -195,6 +197,7 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
     }
 
     override fun playToEndOfStream() {
+        checkStrictMode()
         if (handledEndOfStream) {
             return
         }
@@ -278,6 +281,13 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
     // The player's volume (mute) times the app's software volume for DACs without hardware volume
     private fun applyGain() {
         val effective = gain * manager.softwareGain
+        if (manager.strictBitPerfect && effective != 1f) {
+            if (stream != null) {
+                dropStream()
+                manager.reportStreamError("Strict mode requires unmodified software volume")
+            }
+            return
+        }
         if (effective == appliedGain) {
             return
         }
@@ -454,17 +464,28 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
     }
 
     private fun openStream(session: DacSession): Boolean {
-        wireRate = chooseWireRate(session)
+        val strict = manager.strictBitPerfect
+        if (strict) {
+            strictSourceProblem(session)?.let { throw fail(it, null) }
+        }
+        wireRate = if (strict) sampleRate else chooseWireRate(session)
         manager.sinkStatus = "opening $sampleRate Hz -> $wireRate Hz"
         val inputBits = inputBytesPerSample * 8
         val depths = session.capabilities.pcmBitDepths.ifEmpty { listOf(inputBits) }
-        val candidates = depths.filter { it >= inputBits }.sorted() + depths.filter { it < inputBits }.sortedDescending()
+        val candidates = depths.filter { it >= inputBits }.sorted() +
+            if (strict) emptyList() else depths.filter { it < inputBits }.sortedDescending()
         var format: StreamFormat? = null
         var failure: DacException? = null
         for (bits in candidates) {
             try {
-                format = session.negotiate(StreamRequest.pcm(wireRate, 2, bits))
-                break
+                val candidate = session.negotiate(StreamRequest.pcm(wireRate, 2, bits))
+                if (!strict || UsbDacFidelity.formatPreservesSamples(
+                        sampleRate, inputBits, candidate.sampleRate, candidate.validBits, candidate.channels
+                    )
+                ) {
+                    format = candidate
+                    break
+                }
             } catch (e: DacException) {
                 failure = e
                 Log.w(TAG, "Negotiating $wireRate Hz / $bits bit failed: ${e.code}", e)
@@ -484,6 +505,7 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
             // A new stream starts by itself once enough audio is buffered
             if (playing) opened.play() else opened.pause()
             stream = opened
+            strictAtStreamOpen = strict
             manager.activeStream = opened
             manager.sinkStatus = "streaming $sampleRate Hz -> $wireRate Hz"
             appliedGain = 1f
@@ -510,6 +532,31 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
         resetPositionTracking()
         failures = 0
         return true
+    }
+
+    private fun strictSourceProblem(session: DacSession): String? = UsbDacFidelity.sourceProblem(
+        inputChannels,
+        sampleRate,
+        session.capabilities.pcmSampleRates,
+        parameters.speed,
+        parameters.pitch,
+        gain * manager.softwareGain
+    )
+
+    private fun checkStrictMode() {
+        val session = manager.session ?: return
+        val strict = manager.strictBitPerfect
+        if (stream != null && strict != strictAtStreamOpen) {
+            dropStream()
+            throw fail("USB audio mode changed; restart playback", null)
+        }
+        if (strict && sampleRate > 0) {
+            val problem = strictSourceProblem(session)
+            if (problem != null) {
+                dropStream()
+                throw fail(problem, null)
+            }
+        }
     }
 
     private fun fail(message: String, cause: Throwable?): AudioSink.InitializationException {

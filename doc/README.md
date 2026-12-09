@@ -1,3 +1,11 @@
+> **USB DAC glass test build:** This experimental variant installs separately from the working
+> NewPipeModern build. Its glass-inspired surfaces use gradients and transparency, not live
+> background blur. In Settings → Video and audio, strict unmodified PCM disables resampling and
+> software gain and stops incompatible playback. Restart playback after changing the setting.
+> A DAC without hardware volume can play at full volume; use a safe external volume control.
+> DAC diagnostics separately report whether the USB transport is verified. That verification
+> does not prove that the original source or Android's decoder produced lossless audio.
+
 <p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
 <h2 align="center"><b>NewPipe</b></h2>
 <h4 align="center">A libre lightweight streaming front-end for Android.</h4>

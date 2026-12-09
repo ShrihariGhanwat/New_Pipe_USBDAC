@@ -14,6 +14,7 @@ import android.support.v4.media.session.MediaSessionCompat
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.media.VolumeProviderCompat
+import androidx.preference.PreferenceManager
 import dev.usbdac.ClockReadbackPolicy
 import dev.usbdac.DacConfig
 import dev.usbdac.DacDeviceInfo
@@ -70,6 +71,9 @@ class UsbDacManager private constructor(context: Context) {
 
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val settings = PreferenceManager.getDefaultSharedPreferences(appContext)
+    val strictBitPerfect: Boolean
+        get() = settings.getBoolean(appContext.getString(R.string.usb_dac_strict_key), false)
     private val mainDispatcher = Executor { Handler(Looper.getMainLooper()).post(it) }
         .asCoroutineDispatcher()
     private val listeners = CopyOnWriteArraySet<Listener>()
@@ -369,6 +373,8 @@ class UsbDacManager private constructor(context: Context) {
         out.append("Rates: ").append(current.capabilities.pcmSampleRates.joinToString())
             .append(", bits: ").append(current.capabilities.pcmBitDepths.joinToString()).append('\n')
         out.append("Sink: ").append(sinkStatus).append('\n')
+        out.append("Mode: ").append(if (strictBitPerfect) "strict unmodified PCM" else "follow track")
+            .append('\n')
         val stream = activeStream
         if (stream == null) {
             out.append("Stream: none (no audio received from the player yet)")
@@ -391,6 +397,11 @@ class UsbDacManager private constructor(context: Context) {
                 .append(" Hz, feedback: ").append(stats.feedbackActive)
                 .append(" (").append(stats.feedbackReports).append(")\n")
             out.append("Gain: ").append(stats.softwareGain)
+                .append("\nUSB transport: ")
+                .append(if (stats.bitPerfect) "verified" else "not verified")
+            if (!stats.bitPerfect) {
+                out.append(" (").append(stats.bitPerfectBlocker?.description ?: "checking").append(")")
+            }
         } catch (e: Exception) {
             out.append("Stream error: ").append(e.message)
         }

@@ -40,8 +40,8 @@ configure<ApplicationExtension> {
     namespace = NEWPIPE_APPLICATION_ID_OLD
 
     defaultConfig {
-        applicationId = "org.schabi.newpipemodern"
-        resValue("string", "app_name", "NewPipeModern")
+        applicationId = "org.schabi.newpipeglasstest"
+        resValue("string", "app_name", "NewPipe Glass Test")
         minSdk {
             version = release(NEWPIPE_VERSION_SDK_MIN)
         }
@@ -69,17 +69,17 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".debug"
-                resValue("string", "app_name", "NewPipeModern Debug")
+                resValue("string", "app_name", "NewPipe Glass Test")
             } else {
                 applicationIdSuffix = ".debug.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipeModern $workingBranch")
+                resValue("string", "app_name", "NewPipe Glass Test")
             }
         }
 
         release {
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "NewPipeModern $suffix")
+                resValue("string", "app_name", "NewPipe Glass Test")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -99,10 +99,10 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".continuous"
-                resValue("string", "app_name", "NewPipeModern")
+                resValue("string", "app_name", "NewPipe Glass Test")
             } else {
                 applicationIdSuffix = ".continuous.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipeModern $workingBranch")
+                resValue("string", "app_name", "NewPipe Glass Test")
             }
         }
     }

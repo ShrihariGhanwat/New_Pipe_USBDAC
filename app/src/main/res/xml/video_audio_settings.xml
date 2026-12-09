@@ -3,6 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/settings_category_video_audio_title">
 
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/usb_dac_strict_key"
+        android:summary="@string/usb_dac_strict_summary"
+        android:title="@string/usb_dac_strict_title"
+        app:singleLineTitle="false"
+        app:iconSpaceReserved="false" />
+
     <ListPreference
         android:defaultValue="@string/default_resolution_value"
         android:entries="@array/resolution_list_description"

@@ -913,6 +913,8 @@
     <string name="usb_dac_connected">USB DAC connected</string>
     <string name="usb_dac_stream_error">USB DAC playback failed: %1$s</string>
     <string name="usb_dac_volume">USB DAC volume</string>
+    <string name="usb_dac_strict_title">USB DAC: strict unmodified PCM</string>
+    <string name="usb_dac_strict_summary">Follow decoded audio without resampling or software gain. Requires stereo, normal speed and a compatible DAC; incompatible playback stops. Restart playback after changing this setting. DACs without hardware volume may play at full volume. Check USB transport verification in DAC diagnostics.</string>
     <string name="usb_dac_volume_hardware">DAC hardware volume: %1$d%%</string>
     <string name="usb_dac_volume_software">Volume (this DAC has no hardware volume): %1$d%%</string>
 </resources>
