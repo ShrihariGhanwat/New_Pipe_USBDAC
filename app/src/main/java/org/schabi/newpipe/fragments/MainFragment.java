@@ -248,12 +248,8 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
 
         // change the background and icon color of the tab layout:
         // service-colored at the top, app-background-colored at the bottom
-        if (bottom) {
-            tabLayout.setBackgroundResource(R.drawable.glass_surface);
-        } else {
-            tabLayout.setBackgroundColor(ThemeHelper.resolveColorFromAttr(requireContext(),
-                    R.attr.colorPrimary));
-        }
+        tabLayout.setBackgroundColor(ThemeHelper.resolveColorFromAttr(requireContext(),
+                bottom ? android.R.attr.windowBackground : R.attr.colorPrimary));
 
         @ColorInt final int iconColor = bottom
                 ? ThemeHelper.resolveColorFromAttr(requireContext(), android.R.attr.colorAccent)

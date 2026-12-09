@@ -1,6 +1,5 @@
-> **USB DAC glass test build:** This experimental variant installs separately from the working
-> NewPipeModern build. Its glass-inspired surfaces use gradients and transparency, not live
-> background blur. In Settings → Video and audio, strict unmodified PCM disables resampling and
+> **USB DAC test build:** This experimental variant installs separately from the working
+> NewPipeModern build. In Settings → Video and audio, strict unmodified PCM disables resampling and
 > software gain and stops incompatible playback. Restart playback after changing the setting.
 > A DAC without hardware volume can play at full volume; use a safe external volume control.
 > DAC diagnostics separately report whether the USB transport is verified. That verification

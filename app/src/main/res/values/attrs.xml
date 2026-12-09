@@ -18,8 +18,5 @@
     <attr name="card_item_background_color" format="color" />
     <attr name="card_item_contrast_color" format="color" />
     <attr name="pill_background_color" format="color" />
-    <attr name="glass_surface_start" format="color" />
-    <attr name="glass_surface_end" format="color" />
-    <attr name="glass_surface_border" format="color" />
     <attr name="border_color" format="color" />
 </resources>

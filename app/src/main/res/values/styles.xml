@@ -41,9 +41,6 @@
         <item name="card_item_background_color">@color/light_card_item_background_color</item>
         <item name="card_item_contrast_color">@color/light_card_item_contrast_color</item>
         <item name="pill_background_color">@color/light_pill_color</item>
-        <item name="glass_surface_start">#F5FFFFFF</item>
-        <item name="glass_surface_end">#E6E0E7EE</item>
-        <item name="glass_surface_border">#80FFFFFF</item>
         <item name="alertDialogTheme">@style/RoundedAlertDialogLight</item>
         <item name="border_color">@color/light_border_color</item>
         <item name="dashed_border">@drawable/dashed_border_light</item>
@@ -71,9 +68,6 @@
         <item name="card_item_background_color">@color/dark_card_item_background_color</item>
         <item name="card_item_contrast_color">@color/dark_card_item_contrast_color</item>
         <item name="pill_background_color">@color/dark_pill_color</item>
-        <item name="glass_surface_start">#F0444B57</item>
-        <item name="glass_surface_end">#F01D222B</item>
-        <item name="glass_surface_border">#66FFFFFF</item>
         <item name="alertDialogTheme">@style/RoundedAlertDialogDark</item>
         <item name="border_color">@color/dark_border_color</item>
         <item name="dashed_border">@drawable/dashed_border_dark</item>

@@ -41,7 +41,7 @@ configure<ApplicationExtension> {
 
     defaultConfig {
         applicationId = "org.schabi.newpipeglasstest"
-        resValue("string", "app_name", "NewPipe Glass Test")
+        resValue("string", "app_name", "NewPipe USB Test")
         minSdk {
             version = release(NEWPIPE_VERSION_SDK_MIN)
         }
@@ -69,17 +69,17 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".debug"
-                resValue("string", "app_name", "NewPipe Glass Test")
+                resValue("string", "app_name", "NewPipe USB Test")
             } else {
                 applicationIdSuffix = ".debug.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe Glass Test")
+                resValue("string", "app_name", "NewPipe USB Test")
             }
         }
 
         release {
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "NewPipe Glass Test")
+                resValue("string", "app_name", "NewPipe USB Test")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -99,10 +99,10 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".continuous"
-                resValue("string", "app_name", "NewPipe Glass Test")
+                resValue("string", "app_name", "NewPipe USB Test")
             } else {
                 applicationIdSuffix = ".continuous.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe Glass Test")
+                resValue("string", "app_name", "NewPipe USB Test")
             }
         }
     }
