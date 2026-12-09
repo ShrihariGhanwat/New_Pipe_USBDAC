@@ -480,7 +480,11 @@ class UsbDacAudioSink(private val manager: UsbDacManager) : AudioSink {
             try {
                 val candidate = session.negotiate(StreamRequest.pcm(wireRate, 2, bits))
                 if (!strict || UsbDacFidelity.formatPreservesSamples(
-                        sampleRate, inputBits, candidate.sampleRate, candidate.validBits, candidate.channels
+                        sampleRate,
+                        inputBits,
+                        candidate.sampleRate,
+                        candidate.validBits,
+                        candidate.channels
                     )
                 ) {
                     format = candidate

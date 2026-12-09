@@ -15,10 +15,14 @@ internal object UsbDacFidelity {
         gain: Float
     ): String? = when {
         channels != 2 -> "Strict mode requires stereo PCM; mono expansion changes the channel layout"
+
         supportedRates.isNotEmpty() && sampleRate !in supportedRates ->
             "Strict mode: the DAC does not support $sampleRate Hz"
+
         speed != 1f || pitch != 1f -> "Strict mode requires normal speed and pitch"
+
         gain != 1f -> "Strict mode requires unmodified software volume; use the DAC hardware volume"
+
         else -> null
     }
 
